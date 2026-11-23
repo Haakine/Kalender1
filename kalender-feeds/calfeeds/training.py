@@ -151,6 +151,7 @@ def build_weeks(plan_start: date, last: date, goals: list[Goal], status: dict, w
     prog = float(status.get("weekly_hours_recent", 6.0))
     anchor = max(float(status.get("weekly_run_km_recent", 8)) * 6, 60.0)  # minutter løping per uke
     streak = tests_done = 0
+    reduced = status.get("reduced_weeks", {})  # {"ÅÅÅÅ-MM-DD" (mandag): faktor}
     mon, number = monday(plan_start), 1
     while mon <= last:
         phase, to, goal = _phase(mon, goals)
@@ -179,6 +180,10 @@ def build_weeks(plan_start: date, last: date, goals: list[Goal], status: dict, w
             else:
                 hours, run, streak = prog * PHASE_HOURS_FACTOR[phase], 0.0, 0
             weeks.append(Week(mon, number, phase, deload, round(hours, 1), round(run), to, since, goal, camp, test))
+        f = float(reduced.get(mon.isoformat(), 1.0))
+        if f != 1.0:  # f.eks. eksamensuke: mindre volum denne uka, uten å endre progresjonen videre
+            w = weeks[-1]
+            weeks[-1] = replace(w, hours=round(w.hours * f, 1), run_minutes=round(w.run_minutes * f))
         mon, number = mon + timedelta(days=7), number + 1
     return weeks
 
@@ -424,12 +429,17 @@ def plan_weeks(today: date, data: dict) -> list[tuple[Week, list[Session]]]:
             item = Session(day, s.title, s.icon, s.kind, s.minutes)
             if any(w.start <= day <= w.end and "ski" in w.modes for w in windows):
                 item = _on_snow(item)
-            if day >= plan_start:
+            if day >= plan_start and not _skipped(item, data):
                 sessions.append(_moved(item, data))
         sessions.sort(key=lambda x: x.day)
         if week.monday >= first:
             out.append((week, sessions))
     return out
+
+
+def _skipped(s: Session, data: dict) -> bool:
+    """Økter som er strøket for hånd i data/trening.json «skip» ({date, title})."""
+    return any(s.day.isoformat() == k["date"] and s.title == k["title"] for k in data.get("skip", []))
 
 
 def _moved(s: Session, data: dict) -> Session:
@@ -467,6 +477,7 @@ def describe(today: date, data: dict) -> str:
     for week, sessions in plan_weeks(today, data):
         total = sum(s.minutes for s in sessions)
         flags = ", ".join(x for x in [PHASE_NAME[week.phase], "lett uke" if week.deload else "", "skileir" if week.camp else "",
+                                      "redusert" if str(week.monday) in data["status"].get("reduced_weeks", {}) else "",
                                       f"test: {week.test}" if week.test else ""] if x)
         lines.append("")
         lines.append(f"Uke {week.number}  {nb_span(week.monday, week.monday + timedelta(days=6))}  {flags}")

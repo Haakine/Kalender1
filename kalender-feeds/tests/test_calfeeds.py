@@ -444,6 +444,10 @@ class TrainingModel(unittest.TestCase):
         import copy, json
         from calfeeds.feeds import DATA_DIR
         d = copy.deepcopy(json.loads((DATA_DIR / "trening.json").read_text(encoding="utf-8")))
+        # Regeltestene gjelder den genererte planen, ikke manuelle endringer for enkeltuker
+        for k in ("moves", "skip"):
+            d.pop(k, None)
+        d["status"].pop("reduced_weeks", None)
         d["status"].update(changes.pop("status", {}))
         d.update(changes)
         return d
@@ -535,6 +539,23 @@ class TrainingModel(unittest.TestCase):
         got = {(s.day, s.title) for s in training.generate(date(2026, 11, 16), d)}
         self.assertIn((date(2026, 11, 18), "Styrke: Bein"), got)
         self.assertNotIn((date(2026, 11, 16), "Styrke: Bein"), got)
+
+    def test_reduced_week_lowers_target_only_that_week(self):
+        from calfeeds import training
+        d = self.data()
+        d["status"] = {k: v for k, v in d["status"].items() if k != "reduced_weeks"}
+        base = {w.monday: w.hours for w, _ in training.plan_weeks(date(2026, 11, 23), d)}
+        d["status"] = {**d["status"], "reduced_weeks": {"2026-11-23": 0.5}}
+        red = {w.monday: w.hours for w, _ in training.plan_weeks(date(2026, 11, 23), d)}
+        self.assertAlmostEqual(red[date(2026, 11, 23)], round(base[date(2026, 11, 23)] * 0.5, 1), places=1)
+        self.assertEqual(red[date(2026, 11, 30)], base[date(2026, 11, 30)])
+
+    def test_skipped_session_is_removed(self):
+        from calfeeds import training
+        d = self.data()
+        s = next(x for x in training.generate(date(2026, 11, 23), d) if x.day >= date(2026, 11, 23))
+        d["skip"] = [{"date": s.day.isoformat(), "title": s.title}]
+        self.assertNotIn((s.day, s.title), {(x.day, x.title) for x in training.generate(date(2026, 11, 23), d)})
 
     def test_upper_and_arms_never_next_to_push_or_pull(self):
         from calfeeds import training

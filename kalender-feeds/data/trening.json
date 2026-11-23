@@ -1,6 +1,7 @@
 {
   "horizon_weeks": 13,
   "status": {
+    "reduced_weeks": {},
     "as_of": "2026-11-23",
     "source": "Strava",
     "plan_start": "2026-11-16",
@@ -52,9 +53,41 @@
     }
   ],
   "moves": [
-    {"from": "2026-11-16", "to": "2026-11-18", "title": "Styrke: Bein"},
-    {"from": "2026-11-17", "to": "2026-11-19", "title": "Styrke: Upper"},
-    {"from": "2026-11-19", "to": "2026-11-21", "title": "Styrke: Pull"}
+    {
+      "from": "2026-11-16",
+      "to": "2026-11-18",
+      "title": "Styrke: Bein"
+    },
+    {
+      "from": "2026-11-17",
+      "to": "2026-11-19",
+      "title": "Styrke: Upper"
+    },
+    {
+      "from": "2026-11-19",
+      "to": "2026-11-21",
+      "title": "Styrke: Pull"
+    },
+    {
+      "from": "2026-11-24",
+      "to": "2026-11-23",
+      "title": "Gå/løp"
+    },
+    {
+      "from": "2026-11-26",
+      "to": "2026-11-24",
+      "title": "SkiErg"
+    },
+    {
+      "from": "2026-11-24",
+      "to": "2026-11-26",
+      "title": "Styrke: Upper"
+    },
+    {
+      "from": "2026-11-23",
+      "to": "2026-11-27",
+      "title": "Styrke: Bein"
+    }
   ],
   "extra": [
     {
@@ -68,6 +101,20 @@
       "title": "Rolig løping",
       "kind": "run",
       "minutes": 30
+    }
+  ],
+  "skip": [
+    {
+      "date": "2026-11-25",
+      "title": "Styrke: Arms"
+    },
+    {
+      "date": "2026-11-27",
+      "title": "SkiErg: rolig"
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Gå/løp"
     }
   ]
 }
