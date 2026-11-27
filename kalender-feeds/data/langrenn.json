@@ -1,8 +1,8 @@
 {
   "source": "https://www.fis-ski.com/cross-country/news/2025-26/tour-de-ski-to-make-french-debut-2026-27-world-cup-calendar-unveiled",
-  "verified": "2026-11-11",
-  "coverage_note": "Verdenscupen følger FIS' foreslåtte kalender fra mai 2026. Dagsprogram og starttider for VM i Falun er ikke publisert, og NM-stafetten på Konnerud mangler fordi datoen ikke er oppgitt.",
-  "world_cup_url": "https://www.fis-ski.com/cross-country/news/2025-26/tour-de-ski-to-make-french-debut-2026-27-world-cup-calendar-unveiled",
+  "verified": "2026-11-27",
+  "coverage_note": "Verdenscupen er kontrollert mot langrenn.com og sportsidioten.no 27.11.2026. Trondheim er flyttet til 4.–6. desember (arrangøren). Ruka og Trondheim har starttider; resten er heldagsoppslag til tidene publiseres. Dagsprogram for VM i Falun er ikke publisert, og NM-stafetten på Konnerud mangler fordi datoen ikke er oppgitt.",
+  "world_cup_url": "https://www.langrenn.com/langrenn-allround/sesongguide-alt-du-ma-vite-om-verdenscupen-i-langrenn-2026-27/",
   "nm_url": "https://prod.skiforbundet.no/globalassets/04-gren---medier/langrenn/regler-og-retningslinjer/2026-2027-sesonginformasjoner-langrenn.pdf",
   "vm": {
     "place": "Falun",
@@ -19,33 +19,121 @@
       "races": [
         {
           "date": "2026-11-27",
-          "race": "10 km klassisk, intervallstart"
+          "race": "10 km klassisk, intervallstart",
+          "starts": [
+            {
+              "time": "10:30",
+              "label": "kvinner",
+              "minutes": 75
+            },
+            {
+              "time": "13:00",
+              "label": "menn",
+              "minutes": 75
+            }
+          ],
+          "source_label": "langrenn.com (ukas program) og sportsidioten.no",
+          "url": "https://www.sportsidioten.no/langrenn/startlister-verdenscup-langrenn-ruka-2026/"
         },
         {
           "date": "2026-11-28",
-          "race": "sprint klassisk"
+          "race": "sprint klassisk",
+          "starts": [
+            {
+              "time": "08:45",
+              "label": "prolog",
+              "minutes": 90
+            },
+            {
+              "time": "11:15",
+              "label": "finaler",
+              "minutes": 75
+            }
+          ],
+          "source_label": "langrenn.com (ukas program) og sportsidioten.no",
+          "url": "https://www.sportsidioten.no/langrenn/startlister-verdenscup-langrenn-ruka-2026/"
         },
         {
           "date": "2026-11-29",
-          "race": "20 km fristil, fellesstart"
+          "race": "20 km fristil, fellesstart",
+          "starts": [
+            {
+              "time": "10:00",
+              "label": "menn",
+              "minutes": 75
+            },
+            {
+              "time": "11:55",
+              "label": "kvinner",
+              "minutes": 75
+            }
+          ],
+          "source_label": "langrenn.com (ukas program) og sportsidioten.no",
+          "url": "https://www.sportsidioten.no/langrenn/startlister-verdenscup-langrenn-ruka-2026/"
         }
-      ]
+      ],
+      "channel": "Viaplay (V sport 1)"
     },
     {
       "place": "Trondheim",
       "country": "Norge",
       "races": [
         {
-          "date": "2026-12-01",
-          "race": "10 km klassisk, intervallstart"
+          "date": "2026-12-04",
+          "race": "10 km klassisk, intervallstart",
+          "starts": [
+            {
+              "time": "09:30",
+              "label": "kvinner",
+              "minutes": 75
+            },
+            {
+              "time": "12:15",
+              "label": "menn",
+              "minutes": 75
+            }
+          ],
+          "source_label": "etusuora.com og tvkampen.com (foreløpige tider); datoer bekreftet av arrangøren wctrondheim.no",
+          "url": "https://etusuora.com/en/cross-country-skiing/world-cup/trondheim",
+          "note": "Tidene er foreløpige og kan endres."
         },
         {
-          "date": "2026-12-02",
-          "race": "sprint fristil"
+          "date": "2026-12-05",
+          "race": "sprint fristil",
+          "starts": [
+            {
+              "time": "10:15",
+              "label": "prolog",
+              "minutes": 90
+            },
+            {
+              "time": "12:45",
+              "label": "finaler",
+              "minutes": 60
+            }
+          ],
+          "source_label": "etusuora.com og tvkampen.com (foreløpige tider); datoer bekreftet av arrangøren wctrondheim.no",
+          "url": "https://etusuora.com/en/cross-country-skiing/world-cup/trondheim",
+          "note": "Tidene er foreløpige og kan endres."
         },
         {
-          "date": "2026-12-03",
-          "race": "20 km skiathlon"
+          "date": "2026-12-06",
+          "race": "20 km skiathlon",
+          "starts": [
+            {
+              "time": "10:30",
+              "label": "menn",
+              "minutes": 75
+            },
+            {
+              "time": "12:30",
+              "label": "kvinner",
+              "minutes": 75
+            }
+          ],
+          "source_label": "etusuora.com og tvkampen.com (foreløpige tider); datoer bekreftet av arrangøren wctrondheim.no",
+          "url": "https://etusuora.com/en/cross-country-skiing/world-cup/trondheim",
+          "note": "Tidene er foreløpige og kan endres."
         }
       ],
       "channel": "NRK"
@@ -314,5 +402,6 @@
       "source_label": "Beitostølen stadion (foreløpig program), NRK sender ifølge TV 2s vinterpressemelding",
       "channel": "NRK"
     }
-  ]
+  ],
+  "world_cup_label": "FIS-kalenderen, kontrollert mot langrenn.com og sportsidioten.no"
 }

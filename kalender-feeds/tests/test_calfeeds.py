@@ -212,10 +212,19 @@ class SportFeeds(unittest.TestCase):
         self.assertEqual([d.weekday() for d in sorted(nm) if d.month == 4], [4, 5, 6])  # fre, lør, søn
 
     def test_world_cup_dates_are_ordered_and_in_season(self):
-        wc = sorted(e.start for e in events_of("langrenn") if "-vc-" in e.uid)
-        self.assertEqual(wc[0], date(2026, 11, 27))
-        self.assertEqual(wc[-1], date(2027, 3, 21))
-        self.assertEqual(len(wc), len(set(wc)))  # aldri to renn samme dag
+        ev = [e for e in events_of("langrenn") if "-vc-" in e.uid]
+        days = sorted({e.start.date() if isinstance(e.start, datetime) else e.start for e in ev})
+        self.assertEqual(days[0], date(2026, 11, 27))
+        self.assertEqual(days[-1], date(2027, 3, 21))
+        self.assertEqual(len({e.uid for e in ev}), len(ev))
+        self.assertIn(date(2026, 12, 4), days)  # Trondheim 4.–6. des (arrangøren)
+        self.assertNotIn(date(2026, 12, 1), days)
+
+    def test_world_cup_starts_are_timed(self):
+        ruka = [e for e in events_of("langrenn") if "-vc-2026-11-27-ruka" in e.uid]
+        self.assertEqual(len(ruka), 2)
+        self.assertTrue(all(isinstance(e.start, datetime) for e in ruka))
+        self.assertEqual(min(e.start for e in ruka).strftime("%H:%M"), "10:30")
 
     def test_every_event_url_is_https(self):
         for feed in SOURCE_FEEDS:

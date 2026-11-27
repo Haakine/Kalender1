@@ -1,7 +1,8 @@
 """Langrenn: verdenscupen, NM og ski-VM i Falun.
 
-Ingen av kildene oppgir starttidspunkt ennå, så rennene legges inn som
-heldagshendelser. Det er bedre enn å gjette på klokkeslett.
+Renn med publiserte starttider legges inn med klokkeslett (én hendelse per
+start). Renn uten starttid legges inn som heldagshendelser – det er bedre
+enn å gjette på klokkeslett.
 """
 
 from __future__ import annotations
@@ -17,26 +18,49 @@ OSLO = ZoneInfo("Europe/Oslo")
 
 
 def _world_cup(data: dict) -> list[Event]:
+    """Ett heldagsoppslag per renn, eller ett tidfestet oppslag per start
+    (norsk tid) når rennet har «starts» med klokkeslett."""
     events = []
     for stop in data["world_cup"]:
         for race in stop["races"]:
             d = date.fromisoformat(race["date"])
-            events.append(
-                Event(
-                    uid=f"langrenn-vc-{d.isoformat()}-{slug(stop['place'])}@kalender-feeds",
-                    start=d,
-                    duration=ONE_DAY,
-                    summary=f"Langrenn verdenscup, {stop['place']}: {race['race']}",
-                    description=(
-                        f"Verdenscup i {stop['place']} ({stop['country']}), {nb_date(d)}.\n"
-                        "Starttid er ikke publisert ennå. Sjekk programmet hos FIS.\n"
-                        "Datoene følger FIS' foreslåtte kalender fra mai 2026 og kan bli endret.\n"
-                        "Kilde: FIS"
-                    ),
-                    url=data["world_cup_url"],
-                    channel=race.get("channel") or stop.get("channel", ""),
+            channel = race.get("channel") or stop.get("channel", "")
+            base = f"Langrenn verdenscup, {stop['place']}: {race['race']}"
+            starts = race.get("starts", [])
+            if not starts:
+                events.append(
+                    Event(
+                        uid=f"langrenn-vc-{d.isoformat()}-{slug(stop['place'])}@kalender-feeds",
+                        start=d,
+                        duration=ONE_DAY,
+                        summary=base,
+                        description=(
+                            f"Verdenscup i {stop['place']} ({stop['country']}), {nb_date(d)}.\n"
+                            "Starttid er ikke publisert ennå. Sjekk programmet hos FIS.\n"
+                            "Kilde: " + data.get("world_cup_label", "FIS")
+                        ),
+                        url=data["world_cup_url"],
+                        channel=channel,
+                    )
                 )
-            )
+                continue
+            for st in starts:
+                hh, mm = (int(x) for x in st["time"].split(":"))
+                events.append(
+                    Event(
+                        uid=f"langrenn-vc-{d.isoformat()}-{slug(stop['place'])}-{slug(st['label'])}@kalender-feeds",
+                        start=datetime.combine(d, time(hh, mm), tzinfo=OSLO),
+                        duration=timedelta(minutes=int(st.get("minutes", 90))),
+                        summary=f"{base}, {st['label']}",
+                        description=(
+                            f"Verdenscup i {stop['place']} ({stop['country']}), {nb_date(d)} kl. {st['time']} norsk tid.\n"
+                            + (race.get("note", "") + "\n" if race.get("note") else "")
+                            + "Kilde: " + race.get("source_label", data.get("world_cup_label", "FIS"))
+                        ),
+                        url=race.get("url") or data["world_cup_url"],
+                        channel=channel,
+                    )
+                )
     return events
 
 
