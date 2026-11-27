@@ -80,12 +80,12 @@
     },
     {
       "from": "2026-11-24",
-      "to": "2026-11-26",
+      "to": "2026-11-28",
       "title": "Styrke: Upper"
     },
     {
       "from": "2026-11-23",
-      "to": "2026-11-27",
+      "to": "2026-11-29",
       "title": "Styrke: Bein"
     }
   ],
@@ -101,6 +101,12 @@
       "title": "Rolig løping",
       "kind": "run",
       "minutes": 30
+    },
+    {
+      "date": "2026-11-30",
+      "title": "SkiErg",
+      "kind": "aerobic",
+      "minutes": 60
     }
   ],
   "skip": [
@@ -115,6 +121,10 @@
     {
       "date": "2026-11-28",
       "title": "Gå/løp"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Styrke: Bein"
     }
   ]
 }
