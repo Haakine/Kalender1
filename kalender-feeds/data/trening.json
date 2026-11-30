@@ -1,17 +1,21 @@
 {
   "horizon_weeks": 13,
   "status": {
-    "reduced_weeks": {},
-    "as_of": "2026-11-23",
+    "reduced_weeks": {
+      "2026-11-30": 0.7,
+      "2026-12-07": 0.5,
+      "2026-12-14": 0.5
+    },
+    "as_of": "2026-11-30",
     "source": "Strava",
     "plan_start": "2026-11-16",
-    "weekly_run_km_recent": 3,
+    "weekly_run_km_recent": 3.6,
     "peak_weekly_run_km_recent": 25,
     "longest_recent_run_km": 5.3,
     "return_to_run": true,
     "hold_intensity": false,
-    "notes": "Ca. 14 km/uke løping i aug–sep, ca. 4 km/uke siden midten av oktober (pause etter sykdom). Styrke 2–3 økter i uka gjennom hele perioden. Halvmaraton-PR 1:43:51 (25. april 2026). Snitt siste fire uker (26. okt–22. nov): 2,3 timer i uka.",
-    "weekly_hours_recent": 2.3,
+    "notes": "Ca. 14 km/uke løping i aug–sep, ca. 4 km/uke siden midten av oktober (pause etter sykdom). Styrke 2–3 økter i uka gjennom hele perioden. Halvmaraton-PR 1:43:51 (25. april 2026). Snitt siste fire uker (2.–29. nov): 2,4 timer i uka. Eksamensperiode fra slutten av november.",
+    "weekly_hours_recent": 2.4,
     "five_km_seconds": 1351,
     "half_marathon_seconds": 6231
   },
@@ -107,6 +111,12 @@
       "title": "SkiErg",
       "kind": "aerobic",
       "minutes": 60
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Styrke: Bein",
+      "kind": "legs",
+      "minutes": 60
     }
   ],
   "skip": [
@@ -125,6 +135,10 @@
     {
       "date": "2026-11-30",
       "title": "Styrke: Bein"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Styrke: Upper"
     }
   ]
 }
