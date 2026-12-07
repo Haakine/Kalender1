@@ -1,6 +1,6 @@
 {
   "source": "https://www.ssb.no/en/kommende-publiseringer",
-  "verified": "2026-11-18",
+  "verified": "2026-12-07",
   "coverage_note": "SSBs kalender viser publiseringer til og med 15. februar 2027. Nav har publisert datoer for registrert ledighet til og med desember 2026.",
   "releases": [
     {
@@ -59,13 +59,18 @@
       "period": "januar 2027"
     },
     {
+      "date": "2027-02-10",
+      "series": "kpi",
+      "period": "januar 2027"
+    },
+    {
       "date": "2027-02-11",
       "series": "aku",
       "period": "4. kvartal 2026"
     },
     {
-      "date": "2027-02-11",
-      "series": "kpi",
+      "date": "2027-02-23",
+      "series": "aku",
       "period": "januar 2027"
     }
   ]
